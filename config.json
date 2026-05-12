@@ -1,0 +1,9 @@
+{
+  "targetPath": "/Users/rbruinekool/Documents/CodeProjects/dumb-shit/file-renamer",
+  "schedule": "*/10 * * * *",
+  "replacements": [
+    { "from": "[", "to": "" },
+    { "from": "]", "to": "" }
+  ],
+  "ignoreExtensions": [".tmp", ".log"]
+}
