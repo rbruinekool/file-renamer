@@ -1,0 +1,9 @@
+{
+  "targetPath": "/path/to/your/directory",
+  "schedule": "*/10 * * * *",
+  "replacements": [
+    { "from": "[", "to": "" },
+    { "from": "]", "to": "" }
+  ],
+  "ignoreExtensions": [".tmp", ".log"]
+}

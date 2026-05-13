@@ -19,15 +19,17 @@ function applyReplacements(name: string, config: Config): string {
 /**
  * Recursively walk a directory and rename files according to the config.
  * Directories themselves are never renamed.
+ * Returns the total number of files successfully renamed.
  */
-export function renameFiles(dirPath: string, config: Config): void {
+export function renameFiles(dirPath: string, config: Config): number {
+  let count = 0;
   let entries: fs.Dirent[];
 
   try {
     entries = fs.readdirSync(dirPath, { withFileTypes: true });
   } catch (err) {
     console.error(`[file-renamer] Cannot read directory: ${dirPath}`, err);
-    return;
+    return count;
   }
 
   for (const entry of entries) {
@@ -35,7 +37,7 @@ export function renameFiles(dirPath: string, config: Config): void {
 
     if (entry.isDirectory()) {
       // Recurse into subdirectory — directories are never renamed
-      renameFiles(fullPath, config);
+      count += renameFiles(fullPath, config);
       continue;
     }
 
@@ -73,8 +75,11 @@ export function renameFiles(dirPath: string, config: Config): void {
     try {
       fs.renameSync(fullPath, newFullPath);
       console.log(`[file-renamer] Renamed: "${entry.name}" → "${newName}" (${dirPath})`);
+      count++;
     } catch (err) {
       console.error(`[file-renamer] Failed to rename "${entry.name}":`, err);
     }
   }
+
+  return count;
 }

@@ -9,6 +9,7 @@
     "dev": "ts-node src/index.ts"
   },
   "dependencies": {
+    "cron-parser": "^5.5.0",
     "node-cron": "^3.0.3"
   },
   "devDependencies": {
